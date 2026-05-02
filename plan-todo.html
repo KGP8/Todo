@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prasad — Daily Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c0e;
+    --surface: #141416;
+    --surface2: #1c1c1f;
+    --surface3: #242428;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0eeea;
+    --text2: #9a9895;
+    --text3: #5c5b58;
+    --green: #39c96e;
+    --green-bg: rgba(57,201,110,0.1);
+    --blue: #4d9eff;
+    --blue-bg: rgba(77,158,255,0.1);
+    --amber: #f5a623;
+    --amber-bg: rgba(245,166,35,0.1);
+    --red: #ff6b6b;
+    --red-bg: rgba(255,107,107,0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px 0;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--amber); }
+
+  .tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text2);
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    background: var(--surface3);
+    color: var(--text);
+    border: 1px solid var(--border2);
+  }
+
+  .tab-btn:not(.active):hover { color: var(--text); }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    padding: 28px 32px 40px;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── DATE HEADER ── */
+  .date-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .date-info {}
+
+  .date-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .date-display {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -1px;
+  }
+
+  .nav-days {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .day-nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border2);
+    background: var(--surface2);
+    color: var(--text2);
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .day-nav-btn:hover { background: var(--surface3); color: var(--text); }
+
+  .today-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid rgba(245,166,35,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 3px;
+    background: var(--surface3);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 100px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .progress-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text2);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* ── TASK LIST ── */
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .task-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .task-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--cat-color, var(--border2));
+    border-radius: 3px 0 0 3px;
+  }
+
+  .task-item:hover { border-color: var(--border2); background: var(--surface2); }
+
+  .task-item.done {
+    opacity: 0.45;
+  }
+
+  .task-item.done .task-text {
+    text-decoration: line-through;
+    color: var(--text3);
+  }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border2);
+    background: transparent;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+    position: relative;
+  }
+
+  .task-item.done .checkbox {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .task-item.done .checkbox::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid #0c0c0e;
+    border-bottom: 2px solid #0c0c0e;
+    transform: rotate(-45deg) translateY(-1px);
+    display: block;
+  }
+
+  .task-body { flex: 1; min-width: 0; }
+
+  .task-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+
+  .task-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+
+  .cat-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+
+  .cat-freelance { background: var(--green-bg); color: var(--green); }
+  .cat-job { background: var(--blue-bg); color: var(--blue); }
+  .cat-general { background: var(--surface3); color: var(--text2); }
+
+  .time-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  .moved-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid rgba(245,166,35,0.15);
+  }
+
+  .delete-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.15s;
+    opacity: 0;
+    flex-shrink: 0;
+  }
+
+  .task-item:hover .delete-btn { opacity: 1; }
+  .delete-btn:hover { background: var(--red-bg); color: var(--red); }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 0;
+    color: var(--text3);
+    font-size: 14px;
+  }
+
+  .empty-state .icon { font-size: 32px; margin-bottom: 12px; opacity: 0.4; }
+
+  /* ── ADD TASK ── */
+  .add-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 20px;
+  }
+
+  .add-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .add-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .add-input::placeholder { color: var(--text3); }
+  .add-input:focus { border-color: var(--border2); }
+
+  .cat-select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 10px 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .cat-select:focus { border-color: var(--border2); }
+
+  .add-btn {
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .add-btn:hover { background: var(--amber); }
+  .add-btn:active { transform: scale(0.97); }
+
+  .time-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    align-items: center;
+  }
+
+  .time-input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text2);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 7px 12px;
+    outline: none;
+    width: 110px;
+    transition: border-color 0.15s;
+  }
+
+  .time-input:focus { border-color: var(--border2); }
+
+  .time-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    flex: 1;
+    min-width: 80px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+  }
+
+  .stat-lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ── MOVED TASKS SECTION ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 24px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── PLAN TAB ── */
+  .plan-header {
+    margin-bottom: 28px;
+  }
+
+  .plan-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .plan-subtitle {
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .plan-track {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .plan-track-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .track-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .ti-green { background: var(--green-bg); }
+  .ti-blue { background: var(--blue-bg); }
+
+  .plan-track-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .plan-track-goal {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 1px;
+  }
+
+  .plan-deadline {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .dl-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,166,35,0.2); }
+  .dl-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(77,158,255,0.2); }
+
+  .plan-items { padding: 8px 0; }
+
+  .plan-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .plan-item:last-child { border-bottom: none; }
+
+  .plan-step {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: var(--surface3);
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .plan-item-body {}
+
+  .plan-item-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .plan-item-note {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .plan-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+
+  .ptag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .ptag-today { background: var(--amber-bg); color: var(--amber); }
+  .ptag-dl { background: var(--red-bg); color: var(--red); }
+  .ptag-on { background: var(--green-bg); color: var(--green); }
+  .ptag-stretch { background: var(--surface3); color: var(--text2); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .task-item { animation: slideIn 0.2s ease forwards; }
+
+  @keyframes checkPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  .task-item.just-checked { animation: checkPop 0.22s ease; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">prasad<span>.</span>plan</div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tasks')">📋 Daily Tasks</button>
+    <button class="tab-btn" onclick="switchTab('plan')">🗺 Master Plan</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ═══════════ TASKS TAB ═══════════ -->
+  <div id="tab-tasks" class="tab-panel active">
+
+    <div class="date-bar">
+      <div class="date-info">
+        <div class="date-label" id="day-label">Tomorrow</div>
+        <div class="date-display" id="date-display">Mon, May 4</div>
+      </div>
+      <div class="nav-days">
+        <button class="day-nav-btn" onclick="changeDay(-1)" title="Previous day">‹</button>
+        <button class="today-badge" onclick="jumpToday()">TODAY</button>
+        <button class="day-nav-btn" onclick="changeDay(1)" title="Next day">›</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-lbl">Total</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-done" style="color:var(--green)">0</span>
+        <span class="stat-lbl">Done</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-left" style="color:var(--amber)">0</span>
+        <span class="stat-lbl">Left</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-moved" style="color:var(--blue)">0</span>
+        <span class="stat-lbl">Carried</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="progress-text" id="prog-text">0 / 0</div>
+    </div>
+
+    <div id="task-list" class="task-list"></div>
+
+    <!-- Add Task -->
+    <div class="add-section">
+      <div class="add-row">
+        <input class="add-input" id="task-input" type="text" placeholder="Add a task for this day…" onkeydown="if(event.key==='Enter') addTask()">
+        <select class="cat-select" id="cat-select">
+          <option value="general">General</option>
+          <option value="freelance">Freelance</option>
+          <option value="job">Job</option>
+        </select>
+        <button class="add-btn" onclick="addTask()">+ Add</button>
+      </div>
+      <div class="time-row">
+        <span class="time-label">Time:</span>
+        <input class="time-input" id="time-input" type="text" placeholder="e.g. 9 AM – 12 PM">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ PLAN TAB ═══════════ -->
+  <div id="tab-plan" class="tab-panel">
+
+    <div class="plan-header">
+      <div class="plan-title">May Execution Plan</div>
+      <div class="plan-subtitle">2 parallel tracks · Target: ₹2L freelance + job offer by May 15–31</div>
+    </div>
+
+    <!-- Track 1: Freelance -->
+    <div class="plan-track">
+      <div class="plan-track-head">
+        <div class="track-icon ti-green">🌱</div>
+        <div>
+          <div class="plan-track-name">Track 1 — Freelancing</div>
+          <div class="plan-track-goal">Close 2 clients · ₹2L total</div>
+        </div>
+        <div class="plan-deadline dl-amber">Deadline: May 15</div>
+      </div>
+      <div class="plan-items">
+        <div class="plan-item">
+          <span class="plan-step">a</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">Find & reach out to potential clients</div>
+            <div class="plan-item-note">Warm contacts first → then cold outreach via Instagram DM / WhatsApp</div>
+            <div class="plan-tags"><span class="ptag ptag-today">Start now</span></div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-step">b</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">Create 3–4 announcement posts + 6–8 Instagram posts & reel images</div>
+            <div class="plan-item-note">Batch-create content. Show work, skills, proof of results</div>
+            <div class="plan-tags"><span class="ptag ptag-today">This week</span></div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-step">c</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">Find & join relevant WhatsApp groups</div>
+            <div class="plan-item-note">Target groups: business owners, founders, SMBs, local entrepreneurs</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-step">d</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">Clean up & maintain Instagram for freelancing</div>
+            <div class="plan-item-note">Dedicated account — consistent branding, bio ready, DM-friendly</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-step">e</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">Close min. 2 clients at ₹1L each = ₹2L total by May 15</div>
+            <div class="plan-item-note">Stretch goal: 10 clients by May 31</div>
+            <div class="plan-tags"><span class="ptag ptag-dl">May 15 deadline</span><span class="ptag ptag-stretch">Stretch: 10 clients</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Track 2: Job -->
+    <div class="plan-track">
+      <div class="plan-track-head">
+        <div class="track-icon ti-blue">💼</div>
+        <div>
+          <div class="plan-track-name">Track 2 — Job Search</div>
+          <div class="plan-track-goal">Interview calls → Offer in hand</div>
+        </div>
+        <div class="plan-deadline dl-blue">Offer by May 15–31</div>
+      </div>
+      <div class="plan-items">
+        <div class="plan-item">
+          <span class="plan-step">a</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">May 4 AM — Full HR interview script (half day)</div>
+            <div class="plan-item-note">Natural language, not robotic. Cover: intro, strengths, salary, notice, career goals</div>
+            <div class="plan-tags"><span class="ptag ptag-today">Tomorrow AM</span></div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-step">b</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">May 4 PM — Bulk apply 100–200 jobs (half day)</div>
+            <div class="plan-item-note">Focus: Remote & Hybrid · Startups & product companies · Wellfound, Cutshort, LinkedIn, YC</div>
+            <div class="plan-tags"><span class="ptag ptag-today">Tomorrow PM</span></div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-step">c</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">Write cold outreach emails & messages for startups / product companies</div>
+            <div class="plan-item-note">Short "hire me" pitch — lead with React, Next.js, Stripe/Razorpay production depth</div>
+            <div class="plan-tags"><span class="ptag ptag-on">Parallel task</span></div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-step">d</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">May 5–15 — Technical prep: DSA + project deep dive + system architecture</div>
+            <div class="plan-item-note">Cover: ProCoach & KhetiValah architecture, payment flows, component design, optimisation wins</div>
+            <div class="plan-tags"><span class="ptag ptag-dl">Before May 15</span></div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-step">e</span>
+          <div class="plan-item-body">
+            <div class="plan-item-title">Get interview calls → clear rounds → receive offer</div>
+            <div class="plan-item-note">Primary goal: selected by May 15 — hard deadline: May 31</div>
+            <div class="plan-tags"><span class="ptag ptag-dl">May 15 (primary)</span><span class="ptag ptag-stretch">May 31 (latest)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+  // ──── STATE ────
+  const TODAY_KEY = todayKey();
+  let currentDateStr = tomorrowKey(); // Start on tomorrow
+
+  function todayKey() {
+    const d = new Date();
+    return d.toISOString().split('T')[0];
+  }
+
+  function tomorrowKey() {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return d.toISOString().split('T')[0];
+  }
+
+  function loadTasks(dateStr) {
+    return JSON.parse(localStorage.getItem('tasks_' + dateStr) || '[]');
+  }
+
+  function saveTasks(dateStr, tasks) {
+    localStorage.setItem('tasks_' + dateStr, JSON.stringify(tasks));
+  }
+
+  // ──── SEED TOMORROW's TASKS on first load ────
+  function seedTomorrow() {
+    const tmKey = tomorrowKey();
+    const existing = loadTasks(tmKey);
+    if (existing.length > 0) return;
+
+    const seed = [
+      { text: 'Write full HR interview script — intro, strengths, salary, goals', cat: 'job', time: '9 AM – 1 PM', moved: false },
+      { text: 'Bulk apply 100–200 remote & hybrid jobs (startups + product cos)', cat: 'job', time: '2 PM – 6 PM', moved: false },
+      { text: 'Start drafting cold outreach email template for startups', cat: 'job', time: '7 PM – 9 PM', moved: false },
+      { text: 'Plan Instagram content — 3-4 announcement post ideas', cat: 'freelance', time: 'Evening', moved: false },
+      { text: 'Shortlist WhatsApp groups to join for client outreach', cat: 'freelance', time: 'Evening', moved: false },
+    ];
+
+    const tasks = seed.map((s, i) => ({
+      id: Date.now() + i,
+      text: s.text,
+      cat: s.cat,
+      time: s.time,
+      done: false,
+      moved: s.moved,
+      addedDate: tmKey,
+    }));
+
+    saveTasks(tmKey, tasks);
+  }
+
+  // ──── AUTO-MOVE unchecked tasks from past days to today ────
+  function autoMovePastTasks() {
+    const today = todayKey();
+    const allKeys = Object.keys(localStorage).filter(k => k.startsWith('tasks_'));
+    allKeys.forEach(key => {
+      const dateStr = key.replace('tasks_', '');
+      if (dateStr >= today) return;
+      const tasks = loadTasks(dateStr);
+      const undone = tasks.filter(t => !t.done);
+      if (undone.length === 0) return;
+
+      const todayTasks = loadTasks(today);
+      const movedTasks = undone.map(t => ({ ...t, moved: true, addedDate: today }));
+      saveTasks(today, [...todayTasks, ...movedTasks]);
+
+      const done = tasks.filter(t => t.done);
+      saveTasks(dateStr, done);
+    });
+  }
+
+  // ──── RENDER ────
+  function render() {
+    const tasks = loadTasks(currentDateStr);
+    const list = document.getElementById('task-list');
+    const today = todayKey();
+    const tomorrow = tomorrowKey();
+
+    // Update date display
+    const d = new Date(currentDateStr + 'T12:00:00');
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    document.getElementById('date-display').textContent = `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+
+    const lbl = currentDateStr === today ? 'Today' : currentDateStr === tomorrow ? 'Tomorrow' : '';
+    document.getElementById('day-label').textContent = lbl || currentDateStr;
+
+    // Stats
+    const total = tasks.length;
+    const done = tasks.filter(t => t.done).length;
+    const left = total - done;
+    const moved = tasks.filter(t => t.moved).length;
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-done').textContent = done;
+    document.getElementById('stat-left').textContent = left;
+    document.getElementById('stat-moved').textContent = moved;
+
+    // Progress
+    const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-text').textContent = done + ' / ' + total;
+
+    if (tasks.length === 0) {
+      list.innerHTML = `<div class="empty-state"><div class="icon">✦</div><div>No tasks for this day</div></div>`;
+      return;
+    }
+
+    // Sort: moved first, then undone, then done
+    const sorted = [...tasks].sort((a, b) => {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      if (a.moved !== b.moved) return a.moved ? -1 : 1;
+      return 0;
+    });
+
+    list.innerHTML = sorted.map(task => {
+      const catClass = task.cat === 'freelance' ? 'cat-freelance' : task.cat === 'job' ? 'cat-job' : 'cat-general';
+      const catLabel = task.cat === 'freelance' ? 'Freelance' : task.cat === 'job' ? 'Job' : 'General';
+      const catColor = task.cat === 'freelance' ? 'var(--green)' : task.cat === 'job' ? 'var(--blue)' : 'var(--text3)';
+      return `
+        <div class="task-item ${task.done ? 'done' : ''}" style="--cat-color:${catColor}" onclick="toggleTask('${task.id}')">
+          <div class="checkbox"></div>
+          <div class="task-body">
+            <div class="task-text">${task.text}</div>
+            <div class="task-meta">
+              <span class="cat-tag ${catClass}">${catLabel}</span>
+              ${task.time ? `<span class="time-tag">${task.time}</span>` : ''}
+              ${task.moved ? `<span class="moved-badge">↑ carried over</span>` : ''}
+            </div>
+          </div>
+          <button class="delete-btn" onclick="deleteTask(event,'${task.id}')">✕</button>
+        </div>`;
+    }).join('');
+  }
+
+  // ──── ACTIONS ────
+  function toggleTask(id) {
+    const tasks = loadTasks(currentDateStr);
+    const t = tasks.find(t => String(t.id) === String(id));
+    if (!t) return;
+    t.done = !t.done;
+    saveTasks(currentDateStr, tasks);
+    render();
+  }
+
+  function deleteTask(e, id) {
+    e.stopPropagation();
+    const tasks = loadTasks(currentDateStr).filter(t => String(t.id) !== String(id));
+    saveTasks(currentDateStr, tasks);
+    render();
+  }
+
+  function addTask() {
+    const input = document.getElementById('task-input');
+    const catSel = document.getElementById('cat-select');
+    const timeInput = document.getElementById('time-input');
+    const text = input.value.trim();
+    if (!text) { input.focus(); return; }
+
+    const tasks = loadTasks(currentDateStr);
+    tasks.unshift({
+      id: Date.now(),
+      text,
+      cat: catSel.value,
+      time: timeInput.value.trim(),
+      done: false,
+      moved: false,
+      addedDate: currentDateStr,
+    });
+    saveTasks(currentDateStr, tasks);
+    input.value = '';
+    timeInput.value = '';
+    input.focus();
+    render();
+  }
+
+  function changeDay(delta) {
+    const d = new Date(currentDateStr + 'T12:00:00');
+    d.setDate(d.getDate() + delta);
+    currentDateStr = d.toISOString().split('T')[0];
+    render();
+  }
+
+  function jumpToday() {
+    currentDateStr = todayKey();
+    render();
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      if (b.textContent.toLowerCase().includes(name === 'tasks' ? 'daily' : 'master')) b.classList.add('active');
+    });
+  }
+
+  // ──── INIT ────
+  seedTomorrow();
+  autoMovePastTasks();
+  render();
+</script>
+</body>
+</html>
